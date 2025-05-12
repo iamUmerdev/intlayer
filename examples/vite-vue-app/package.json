@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build",
-    "dev": "vite",
+    "build": "node init && vite build",
+    "dev": "node init && vite",
     "preview": "vite preview",
-    "start:editor": "npx intlayer-editor start"
+    "start:editor": "node init && npx intlayer-editor start"
   },
   "dependencies": {
     "@intlayer/config": "workspace:*",

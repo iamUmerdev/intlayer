@@ -4,11 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc && vite build",
-    "dev": "vite",
+    "build": "node init && tsc && vite build",
+    "dev": "node init && vite",
     "lint": "eslint . --cache --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
-    "start:editor": "npx intlayer-editor start -e development",
+    "start:editor": "node init && npx intlayer-editor start -e development",
     "test": ""
   },
   "dependencies": {

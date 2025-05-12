@@ -3,12 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "next build",
-    "dev": "next dev",
-    "dev:turbo": "next dev --turbopack",
+    "build": "node init && next build",
+    "dev": "node init && next dev",
+    "dev:turbo": "node init && next dev --turbopack",
     "lint": "next lint",
-    "start": "next start",
-    "start:editor": "npx intlayer-editor start",
+    "start": "node init && next start",
+    "start:editor": "node init && npx intlayer-editor start",
     "test": ""
   },
   "dependencies": {

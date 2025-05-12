@@ -61,23 +61,23 @@
     "./package.json"
   ],
   "scripts": {
-    "build": "pnpm build:client && pnpm build:server",
-    "build:client": "vite build --config ./client/vite.config.ts",
-    "build:server": "tsup 'server/src/**/*.ts' --out-dir server/dist --config ./server/tsup.config.ts --tsconfig ./server/tsconfig.json",
+    "build": "node init && pnpm build:client && pnpm build:server",
+    "build:client": "node init && vite build --config ./client/vite.config.ts",
+    "build:server": "node init && tsup 'server/src/**/*.ts' --out-dir server/dist --config ./server/tsup.config.ts --tsconfig ./server/tsconfig.json",
     "clean": "pnpm clean:client && pnpm clean:server",
     "clean:client": "rimraf ./client/dist",
     "clean:server": "rimraf ./server/dist",
-    "dev:client": "vite dev --config ./client/vite.config.ts",
-    "dev:server": "node --import=tsx --watch ./server/src/index.ts",
+    "dev:client": "node init && vite dev --config ./client/vite.config.ts",
+    "dev:server": "node init && node --import=tsx --watch ./server/src/index.ts",
     "lint": "eslint . --cache",
     "lint:fix": "eslint . --cache --fix",
     "preview": "vite preview --config ./client/vite.config.ts",
     "reset": "pnpm reset:client && pnpm reset:server",
     "reset:client": "pnpm clean:client && pnpm build:client",
     "reset:server": "pnpm clean:server && pnpm build:server",
-    "start": "node server/dist/index.mjs",
-    "start:client": "vite preview --config ./client/vite.config.ts",
-    "start:server": "node --watch ./server/dist/index.mjs"
+    "start": "node init && node server/dist/index.mjs",
+    "start:client": "node init && vite preview --config ./client/vite.config.ts",
+    "start:server": "node init && node --watch ./server/dist/index.mjs"
   },
   "dependencies": {
     "@intlayer/api": "workspace:*",
